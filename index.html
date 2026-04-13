@@ -1,1 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>The Second University</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #0b0f1a;
+      color: white;
+      overflow-x: hidden;
+    }
 
+    .center {
+      text-align: center;
+      padding: 80px 20px;
+    }
+
+    h1 {
+      font-size: 48px;
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      font-weight: normal;
+      color: #aaa;
+    }
+
+    .btn {
+      margin-top: 30px;
+      padding: 12px 24px;
+      background: #4f7cff;
+      border: none;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      border-radius: 8px;
+    }
+
+    .section {
+      display: none;
+      padding: 60px 20px;
+      max-width: 900px;
+      margin: auto;
+    }
+
+    .card {
+      background: #151b2e;
+      padding: 20px;
+      margin: 10px 0;
+      border-radius: 10px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 4px 10px;
+      background: #2d3b66;
+      border-radius: 6px;
+      margin: 5px;
+      font-size: 12px;
+    }
+
+    .big {
+      font-size: 24px;
+      color: #4f7cff;
+    }
+
+    .fade {
+      animation: fadeIn 0.8s ease-in;
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(10px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+
+  </style>
+</head>
+
+<body>
+
+<!-- 首页 -->
+<div id="home" class="center">
+  <h1>The Second University</h1>
+  <h2>Decentralized Learning & Credential Network</h2>
+  <p style="color:#777;margin-top:20px;">
+    A system that replaces degrees with verifiable real-world contributions
+  </p>
+
+  <button class="btn" onclick="startDemo()">Enter Demo</button>
+</div>
+
+<!-- 问题 -->
+<div id="problem" class="section">
+  <h2>Problem</h2>
+
+  <div class="card">
+    <div class="big">Degree ≠ Real Ability</div>
+  </div>
+
+  <div class="card">
+    <div class="big">Resume ≠ Trustworthy Proof</div>
+  </div>
+
+  <div class="card">
+    <div class="big">Learning ≠ Doing</div>
+  </div>
+
+  <button class="btn" onclick="next('solution')">Next → Solution</button>
+</div>
+
+<!-- 解决方案 -->
+<div id="solution" class="section">
+  <h2>Solution</h2>
+
+  <div class="card">
+    We build a <b>On-Chain Talent Verification Network</b>
+  </div>
+
+  <div class="card">
+    ✔ Real Projects instead of Exams<br>
+    ✔ Community Validation instead of Schools<br>
+    ✔ Blockchain Verified Resume instead of Paper Certificates
+  </div>
+
+  <button class="btn" onclick="next('flow')">Next → System Flow</button>
+</div>
+
+<!-- 流程 -->
+<div id="flow" class="section">
+  <h2>System Flow</h2>
+
+  <div class="card">
+    Assessment → Project Participation → Contribution Proof → Community Voting → On-chain Resume
+  </div>
+
+  <div class="card">
+    <span class="tag">No Exams</span>
+    <span class="tag">No Fake Resume</span>
+    <span class="tag">Fully Verifiable</span>
+  </div>
+
+  <button class="btn" onclick="next('demo')">Next → Live Demo</button>
+</div>
+
+<!-- Demo -->
+<div id="demo" class="section">
+  <h2>Live Demo Simulation</h2>
+
+  <div class="card">
+    <b>Step 1: Assessment Completed</b><br><br>
+    Tech Ability: High<br>
+    Creativity: Strong<br>
+    Suggested Role: Web3 Product Builder
+  </div>
+
+  <div class="card">
+    <b>Step 2: Project Assigned</b><br><br>
+    Project: Build a Decentralized Resume System<br>
+    Role: Frontend Developer<br>
+    Contribution: UI + Interaction Design
+  </div>
+
+  <div class="card">
+    <b>Step 3: Community Voting</b><br><br>
+    Result: <span style="color:#4f7cff;">APPROVED ✔</span><br>
+    Reputation +120
+  </div>
+
+  <button class="btn" onclick="next('resume')">Generate On-Chain Resume</button>
+</div>
+
+<!-- 链上简历 -->
+<div id="resume" class="section">
+  <h2>On-Chain Resume</h2>
+
+  <div class="card">
+    <div class="big">Demo User</div><br>
+
+    <b>Projects Completed:</b> 3<br>
+    <b>Reputation Score:</b> 420<br>
+    <b>Status:</b> Verified by Community ✔<br><br>
+
+    <div class="tag">Immutable</div>
+    <div class="tag">Verifiable</div>
+    <div class="tag">Decentralized</div><br><br>
+
+    <b>Wallet Hash:</b><br>
+    0xA8F3...9D21...BC77
+  </div>
+
+  <div class="card">
+    <b>Conclusion:</b><br>
+    This is not a resume. This is proof of ability.
+  </div>
+
+</div>
+
+<script>
+function startDemo(){
+  document.getElementById("home").style.display = "none";
+  document.getElementById("problem").style.display = "block";
+  document.getElementById("problem").classList.add("fade");
+}
+
+function next(id){
+  let sections = document.getElementsByClassName("section");
+  for(let s of sections){
+    s.style.display = "none";
+  }
+  let el = document.getElementById(id);
+  el.style.display = "block";
+  el.classList.add("fade");
+}
+</script>
+
+</body>
+</html>
